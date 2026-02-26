@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Women Career Empowerment</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+color:white;
+background:
+linear-gradient(rgba(15,15,35,0.95), rgba(15,15,35,0.95)),
+url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+h1{font-size:60px;margin-bottom:20px;}
+h2{font-size:45px;margin-bottom:20px;color:#ff4da6;}
+p{font-size:22px;line-height:1.6;}
+
+section{
+padding:100px 10%;
+min-height:100vh;
+animation:fadeIn 1.5s ease-in;
+}
+
+nav{
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.9);
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 20px;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+}
+
+nav a:hover{color:#ff4da6;}
+
+button{
+padding:15px 30px;
+font-size:20px;
+background:#ff4da6;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{background:#e60073;}
+
+.card{
+background:rgba(0,0,0,0.7);
+padding:30px;
+margin:20px 0;
+border-radius:12px;
+transition:0.4s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #ff4da6;
+}
+
+.mindmap{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:60px;
+}
+
+.node{
+background:#ff4da6;
+padding:20px;
+margin:40px;
+border-radius:50%;
+font-size:18px;
+width:160px;
+height:160px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+animation:float 4s infinite ease-in-out;
+cursor:pointer;
+transition:0.4s;
+color:white;
+text-decoration:none;
+flex-direction:column;
+}
+
+.node:hover{
+transform:scale(1.2);
+box-shadow:0 0 25px white;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0px);}
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:black;
+}
+
+select{
+padding:12px;
+font-size:18px;
+border-radius:8px;
+margin-top:20px;
+width:300px;
+}
+
+.login-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.login-box{
+background:#111;
+padding:40px;
+border-radius:10px;
+width:350px;
+text-align:center;
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#custom">Custom Generator</a>
+<a href="#internships">Internships</a>
+<a onclick="openLogin()">Login</a>
+</nav>
+
+<section id="home">
+<h1>Women Career Empowerment</h1>
+<p>Empowering Women in Technology, Leadership and Innovation.</p>
+</section>
+
+<section id="about">
+<h2>About This Platform</h2>
+<div class="card">
+<p>
+Women Career Empowerment is a digital platform designed to guide women in building successful careers in technology, research, government, defence, and entrepreneurship.
+</p>
+<p>
+Our mission is to provide structured roadmaps, skill development resources, internship opportunities, and career planning tools to help women achieve financial independence and leadership positions.
+</p>
+</div>
+</section>
+
+<section id="roadmap">
+<h2>Career Roadmap (Interactive Mindmap)</h2>
+
+<div class="card">
+<p>
+This roadmap provides a structured pathway from beginner level to professional career stage.
+Follow each step, complete the resources, and grow step by step.
+</p>
+</div>
+
+<div class="mindmap">
+<a href="https://www.coursera.org" target="_blank" class="node">Skill</a>
+<a href="https://github.com" target="_blank" class="node">Projects</a>
+<a href="https://internshala.com" target="_blank" class="node">Internships</a>
+<a href="https://linkedin.com" target="_blank" class="node">Network</a>
+<a href="https://naukri.com" target="_blank" class="node">Job</a>
+</div>
+
+</section>
+
+<section id="custom">
+<h2>Custom Roadmap Generator</h2>
+
+<select id="careerSelect">
+<option value="">Select Career Path</option>
+<option value="software">Software Developer</option>
+<option value="datascience">Data Scientist</option>
+<option value="cyber">Cyber Security</option>
+<option value="gate">GATE Aspirant</option>
+<option value="defence">Defence (CDS/AFCAT)</option>
+<option value="uiux">UI/UX Designer</option>
+<option value="entrepreneur">Startup Entrepreneur</option>
+</select>
+
+<div id="resultBox"></div>
+</section>
+
+<section id="internships">
+<h2>Top Internship Platforms</h2>
+
+<div class="card">
+<p><b>Internshala</b></p>
+<a href="https://internshala.com" target="_blank"><button>Visit</button></a>
+</div>
+
+<div class="card">
+<p><b>LinkedIn Jobs</b></p>
+<a href="https://linkedin.com/jobs" target="_blank"><button>Visit</button></a>
+</div>
+
+<div class="card">
+<p><b>Indeed</b></p>
+<a href="https://indeed.com" target="_blank"><button>Visit</button></a>
+</div>
+
+<div class="card">
+<p><b>Glassdoor</b></p>
+<a href="https://glassdoor.com" target="_blank"><button>Visit</button></a>
+</div>
+
+<div class="card">
+<p><b>Wellfound (AngelList)</b></p>
+<a href="https://wellfound.com" target="_blank"><button>Visit</button></a>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Women Empowerment Platform | Built by Deepthi 💜</p>
+</footer>
+
+<div class="login-modal" id="loginModal">
+<div class="login-box">
+<h2>Login</h2>
+<input type="text" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+<p id="loginMessage" style="color:#00ff99;margin-top:10px;"></p>
+</div>
+</div>
+
+<script>
+
+function openLogin(){
+document.getElementById("loginModal").style.display="flex";
+}
+
+function closeLogin(){
+document.getElementById("loginModal").style.display="none";
+}
+
+function loginUser(){
+document.getElementById("loginMessage").innerText="Login Successful ✅";
+setTimeout(()=>{
+closeLogin();
+document.getElementById("loginMessage").innerText="";
+},1500);
+}
+
+document.getElementById("careerSelect").addEventListener("change",function(){
+
+let value=this.value;
+let result=document.getElementById("resultBox");
+if(value===""){result.innerHTML="";return;}
+
+let roadmap={
+software:[
+["Learn HTML/CSS/JS","https://www.w3schools.com"],
+["Master DSA","https://www.geeksforgeeks.org"],
+["Build Projects","https://github.com"],
+["Apply Internships","https://internshala.com"],
+["Apply Jobs","https://linkedin.com/jobs"]
+],
+
+datascience:[
+["Learn Python","https://python.org"],
+["Statistics","https://www.khanacademy.org"],
+["Machine Learning","https://coursera.org"],
+["Practice Kaggle","https://kaggle.com"],
+["Apply DS Jobs","https://indeed.com"]
+],
+
+cyber:[
+["Learn Networking","https://www.cisco.com"],
+["Linux Basics","https://ubuntu.com"],
+["Ethical Hacking","https://www.eccouncil.org"],
+["Practice Labs","https://tryhackme.com"],
+["Security Jobs","https://naukri.com"]
+],
+
+uiux:[
+["Design Basics","https://www.interaction-design.org"],
+["Figma","https://figma.com"],
+["Build Portfolio","https://behance.net"],
+["Freelance Projects","https://upwork.com"],
+["Design Jobs","https://dribbble.com/jobs"]
+],
+
+entrepreneur:[
+["Startup Ideas","https://ycombinator.com"],
+["Market Research","https://statista.com"],
+["Build MVP","https://firebase.google.com"],
+["Pitch Investors","https://angel.co"],
+["Register Startup","https://startupindia.gov.in"]
+]
+};
+
+let selected=roadmap[value] || [];
+let html="<div class='mindmap'>";
+
+selected.forEach(step=>{
+html+=`
+<div class="node">
+<a href="${step[1]}" target="_blank" style="color:white;text-decoration:none;">${step[0]}</a>
+</div>
+`;
+});
+
+html+="</div>";
+
+result.innerHTML=html;
+
+});
+</script>
+
+</body>
+</html>
